@@ -329,6 +329,7 @@ func (s *SkillsStore) CheckUpdates() <-chan error {
 		})
 		if err != nil {
 			s.reportError(err)
+			_ = s.Refresh()
 			return err
 		}
 		return s.Refresh()
